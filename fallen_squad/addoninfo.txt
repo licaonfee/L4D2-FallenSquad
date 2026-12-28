@@ -1,0 +1,10 @@
+"AddonInfo"
+{
+	addonSteamAppID			550
+	addontitle				"Fallen Squad"
+	addonversion			"0.6"
+	addontagline			"Cuatro soldados infectados. Una emboscada en cada capitulo. / Four infected soldiers. An ambush in every chapter."
+	addonauthor				"Denken"
+	addonDescription		"Cayeron con el uniforme puesto y la infeccion no les quito el instinto. En cada capitulo, un escuadron de cuatro soldados infectados te tiende una emboscada: aparecen ocultos, flanquean, se cubren unos a otros y van a por el mas herido. Asalto con escopeta y chaleco antibalas que se lanza de frente para distraerte, fusilero, granadero con lanzagranadas y francotirador apostado en las alturas. Si cae uno, se retiran o te cubren con una molotov... y vuelven a esperarte junto al refugio. Duros pero justos: su punteria tarda en asentarse, cada fallo silba junto a tu oreja y si te quedas quieto escondido, el granadero te saca a granadazos. Dejan botin al morir. Si pasas de largo, piden refuerzos por radio y te esperan junto al refugio. Cooperativo, realismo y versus. Ajustable en ems/fallen_squad/config.txt. ||| ENGLISH: They fell in uniform, and the infection never took their training. In every chapter, a squad of four infected soldiers sets up an ambush: they hide, flank you, cover each other and go after whoever is hurt the most. An armored assault with a shotgun who rushes you head-on as a distraction, a rifleman, a grenadier with a grenade launcher and a sniper perched up high. Drop one and the rest fall back or cover the retreat with a molotov... then wait for you again by the saferoom. Tough but fair: their aim takes time to settle, every miss whizzes past your ear, and if you hide and stay still, the grenadier will lob grenades over your cover. They drop loot when they die. Run past them and they radio for backup and wait for you by the saferoom. Co-op, realism and versus. Tweak it in ems/fallen_squad/config.txt."
+	addonContent_Script		1
+}

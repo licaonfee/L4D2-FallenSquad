@@ -1,0 +1,16 @@
+{
+  "version": "0.6",
+  "fecha": "2026-12-27 20:13",
+  "modo": "duelo",
+  "soldados": [
+    "granadero/lanzagranadas",
+    "francotirador/caza",
+    "asalto/escopeta",
+    "fusilero/m16"
+  ],
+  "repeticiones": 3,
+  "duracion_s": 90,
+  "mapa": "c1m2_streets",
+  "dificultad": "normal",
+  "flujo": 30
+}

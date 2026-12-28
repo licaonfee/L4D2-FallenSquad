@@ -1,0 +1,6 @@
+# Paquetes de Python de las automatizaciones (tareas.py): graficos del registro de pruebas,
+# imagenes del Workshop y texturas del soldado. Se instalan con py tareas.py entorno en .venv/.
+pandas~=3.1
+matplotlib~=3.11
+pillow~=13.0
+numpy~=2.5

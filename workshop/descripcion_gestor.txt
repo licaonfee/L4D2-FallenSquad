@@ -1,0 +1,49 @@
+[i]English version below.[/i]
+
+[h1]FALLEN SQUAD (BETA)[/h1]
+[i]Cayeron con el uniforme puesto. La infeccion no les quito el instinto.[/i]
+
+En cada capitulo, un escuadron de [b]cuatro soldados infectados[/b] te espera. No cargan en tropel como la horda: preparan una emboscada, te flanquean, se cubren unos a otros y cada uno elige a quien atacar segun su papel.
+
+[list]
+[*][b]Asalto[/b]: escopeta, el doble de vida y un chaleco que para la mitad del dano de frente. Abre el ataque lanzandose hacia ti.
+[*][b]Fusilero[/b]: M16 o AK47. Te cubre de balas si le disparas a otro soldado.
+[*][b]Granadero[/b]: lanzagranadas. Castiga a los que se apelotonan o se quedan quietos.
+[*][b]Francotirador[/b]: rifle con mira laser desde sitios altos, y una molotov guardada.
+[/list]
+
+Si pasais de largo, piden refuerzos y os esperan en el refugio. Son duros, pero justos: su punteria tarda en asentarse, las balas que fallan se oyen pasar y un tope de dano impide que te borren de golpe.
+
+[b]Modos:[/b] cooperativo, realismo y versus. Todos los jugadores necesitan el mod.
+[b]Ajustes:[/b] left4dead2/ems/fallen_squad/config.txt, o [b]!fs[/b] en el chat (el anfitrion los cambia).
+[b]Comandos del anfitrion:[/b] [b]!caidos[/b], [b]!emboscada[/b], [b]!caido [rol] [arma][/b].
+
+Todos los detalles (cada soldado, como enfrentarlos, todos los ajustes) y el historial de cambios: https://github.com/licaonfee/L4D2-FallenSquad
+[b]Beta:[/b] reporta los fallos en la seccion Issues de GitHub.
+
+[b]Creditos:[/b] modelos, texturas, animaciones y sonidos de Left 4 Dead 2 (Valve); los de los soldados, modificados. No oficial ni afiliado a Valve.
+
+[hr][/hr]
+
+[h1]ENGLISH[/h1]
+[i]They fell in uniform. The infection never took their training.[/i]
+
+In every chapter, a squad of [b]four infected soldiers[/b] is waiting for you. They don't rush in like the horde: they set up an ambush, flank you, cover each other and each one picks a target according to his role.
+
+[list]
+[*][b]Assault[/b]: shotgun, twice the health and body armor that stops half the damage from the front. He opens the attack by charging at you.
+[*][b]Rifleman[/b]: M16 or AK47. Shoot another soldier and he pins you down.
+[*][b]Grenadier[/b]: grenade launcher. Punishes anyone who bunches up or stays still.
+[*][b]Sniper[/b]: laser-sighted rifle from high ground, and a molotov saved for the right moment.
+[/list]
+
+Run past them and they call for backup and wait for you at the saferoom. Tough, but fair: their aim takes time to settle, misses whizz audibly past you and a damage cap stops them wiping you out in an instant.
+
+[b]Modes:[/b] co-op, realism and versus. Every player needs the mod.
+[b]Settings:[/b] left4dead2/ems/fallen_squad/config.txt, or [b]!fs[/b] in the chat (the host changes them).
+[b]Host commands:[/b] [b]!fallen[/b], [b]!ambush[/b], [b]!soldier [role] [weapon][/b].
+
+Full details (each soldier, how to beat them, every setting) and the changelog: https://github.com/licaonfee/L4D2-FallenSquad
+[b]Beta:[/b] report bugs under Issues on GitHub.
+
+[b]Credits:[/b] models, textures, animations and sounds from Left 4 Dead 2 (Valve); the soldiers' are modified. Unofficial, not affiliated with Valve.

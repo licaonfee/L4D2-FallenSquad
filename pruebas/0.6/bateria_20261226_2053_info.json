@@ -1,0 +1,54 @@
+{
+  "version": "0.6",
+  "fecha": "2026-12-26 20:53",
+  "duracion_min": 33,
+  "pruebas": [
+    "campana"
+  ],
+  "mapas": [
+    "c1m2_streets",
+    "c2m1_highway",
+    "c8m1_apartment"
+  ],
+  "dificultad": "normal",
+  "repeticiones": 5,
+  "repeticiones_natural": 2,
+  "rapida": false,
+  "devolver_bots": true,
+  "campana": "c2",
+  "campana_desde": null,
+  "left4bots2": true,
+  "addons_workshop": [
+    "132980103",
+    "2634208272",
+    "3022416274",
+    "3226661388"
+  ],
+  "tandas": [
+    {
+      "mapa": "c2m1_highway",
+      "prueba": "campana",
+      "resultado": "ok"
+    },
+    {
+      "mapa": "c2m2_fairground",
+      "prueba": "campana",
+      "resultado": "ok"
+    },
+    {
+      "mapa": "c2m3_coaster",
+      "prueba": "campana",
+      "resultado": "ok"
+    },
+    {
+      "mapa": "c2m4_barns",
+      "prueba": "campana",
+      "resultado": "ok"
+    },
+    {
+      "mapa": "c2m5_concert",
+      "prueba": "campana",
+      "resultado": "ok"
+    }
+  ]
+}

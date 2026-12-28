@@ -1,0 +1,14 @@
+# Texto con LF en el repositorio y en la copia de trabajo (como están ahora los archivos).
+* text=auto eol=lf
+
+# Binarios del motor Source e imágenes.
+*.vpk  binary
+*.mdl  binary
+*.vtx  binary
+*.vvd  binary
+*.phy  binary
+*.ani  binary
+*.vtf  binary
+*.jpg  binary
+*.jpeg binary
+*.png  binary

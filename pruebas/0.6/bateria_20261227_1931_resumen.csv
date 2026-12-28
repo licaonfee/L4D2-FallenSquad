@@ -1,0 +1,173 @@
+Prueba,Metrica,Mapa,N,Mediana,Min,Max,Referencia,Criterio,Estado
+puertas,probadas,todos,1,7,7,7,9 (9-9),,CAMBIA
+puertas,probadas,c8m1_apartment,1,7,7,7,,,OK
+puertas,cruzadas_pct,todos,1,100,100,100,100 (100-100),>= 100,OK
+puertas,cruzadas_pct,c8m1_apartment,1,100,100,100,,>= 100,OK
+puertas,tiempo_cruce_s,todos,1,5.87,5.87,5.87,5.87 (5.87-5.87),,OK
+puertas,tiempo_cruce_s,c8m1_apartment,1,5.87,5.87,5.87,,,OK
+puertas,tiempo_cruce_max_s,todos,1,7,7,7,6.13 (6.13-6.13),<= 10,PEOR
+puertas,tiempo_cruce_max_s,c8m1_apartment,1,7,7,7,,<= 10,OK
+puertas,golpes_por_rotura,todos,1,0,0,0,2 (2-2),,CAMBIA
+puertas,golpes_por_rotura,c8m1_apartment,1,0,0,0,,,OK
+puertas,rotas,todos,1,5,5,5,8 (8-8),,CAMBIA
+puertas,rotas,c8m1_apartment,1,5,5,5,,,OK
+puertas,abiertas,todos,1,0,0,0,0 (0-0),,OK
+puertas,abiertas,c8m1_apartment,1,0,0,0,,,OK
+puertas,sin_intentar,todos,1,0,0,0,0 (0-0),,OK
+puertas,sin_intentar,c8m1_apartment,1,0,0,0,,,OK
+puertas,a_la_vista,todos,1,0,0,0,0 (0-0),,OK
+puertas,a_la_vista,c8m1_apartment,1,0,0,0,,,OK
+puertas,atascados_al_aparecer,todos,1,0,0,0,0 (0-0),,OK
+puertas,atascados_al_aparecer,c8m1_apartment,1,0,0,0,,,OK
+puertas,protegidas_tocadas,todos,1,0,0,0,0 (0-0),<= 0,OK
+puertas,protegidas_tocadas,c8m1_apartment,1,0,0,0,,<= 0,OK
+escalada,subidas_probadas,todos,1,8,8,8,8 (8-8),,OK
+escalada,subidas_probadas,c8m1_apartment,1,8,8,8,,,OK
+escalada,trepan,todos,1,6,6,6,6 (6-6),,OK
+escalada,trepan,c8m1_apartment,1,6,6,6,,,OK
+escalada,llegan_pct,todos,1,100,100,100,100 (100-100),,OK
+escalada,llegan_pct,c8m1_apartment,1,100,100,100,,,OK
+escalada,tiempo_subida_s,todos,1,5.33,5.33,5.33,2.67 (2.67-2.67),,PEOR
+escalada,tiempo_subida_s,c8m1_apartment,1,5.33,5.33,5.33,,,OK
+escalada,enganches_por_trepada,todos,1,0,0,0,0 (0-0),,OK
+escalada,enganches_por_trepada,c8m1_apartment,1,0,0,0,,,OK
+escalada,muertes_trepando,todos,1,3,3,3,3 (3-3),,OK
+escalada,muertes_trepando,c8m1_apartment,1,3,3,3,,,OK
+escalada,cadaveres_colgados,todos,1,0,0,0,0 (0-0),<= 0,OK
+escalada,cadaveres_colgados,c8m1_apartment,1,0,0,0,,<= 0,OK
+escalada,cadaveres_sin_comprobar,todos,1,0,0,0,0 (0-0),,OK
+escalada,cadaveres_sin_comprobar,c8m1_apartment,1,0,0,0,,,OK
+retirada,atras_fuera_s,todos,5,6.13,4.8,6.93,1.33 (1.33-1.6),<= 6,FALLA
+retirada,atras_fuera_s,c8m1_apartment,5,6.13,4.8,6.93,,<= 6,FALLA
+retirada,atras_especiales_s,todos,5,6.13,4.8,6.93,1.33 (1.33-1.6),<= 6,FALLA
+retirada,atras_especiales_s,c8m1_apartment,5,6.13,4.8,6.93,,<= 6,FALLA
+retirada,especiales_bloqueados,todos,10,1,1,1,1 (1-1),>= 1,OK
+retirada,especiales_bloqueados,c8m1_apartment,10,1,1,1,,>= 1,OK
+retirada,atras_van_al_refugio,todos,5,1,1,1,1 (1-1),>= 1,OK
+retirada,atras_van_al_refugio,c8m1_apartment,5,1,1,1,,>= 1,OK
+retirada,refugio_fuera_s,todos,5,6.47,4.27,9.33,4.27 (4.1-4.53),<= 6,FALLA
+retirada,refugio_fuera_s,c8m1_apartment,5,6.47,4.27,9.33,,<= 6,FALLA
+retirada,refugio_especiales_s,todos,5,6.47,4.27,9.33,4.27 (4.1-4.53),<= 6,FALLA
+retirada,refugio_especiales_s,c8m1_apartment,5,6.47,4.27,9.33,,<= 6,FALLA
+retirada,refugio_desaparecen,todos,5,1,1,1,1 (1-1),>= 1,OK
+retirada,refugio_desaparecen,c8m1_apartment,5,1,1,1,,>= 1,OK
+retirada,borrado_antes_vuelve_cola,todos,5,1,1,1,1 (1-1),>= 1,OK
+retirada,borrado_antes_vuelve_cola,c8m1_apartment,5,1,1,1,,>= 1,OK
+retirada,borrado_despues_se_retira,todos,5,1,1,1,1 (1-1),>= 1,OK
+retirada,borrado_despues_se_retira,c8m1_apartment,5,1,1,1,,>= 1,OK
+retirada,sincontacto_retirada_s,todos,5,22.4,22.4,22.5,35 (34.93-35.1),22-28,CAMBIA
+retirada,sincontacto_retirada_s,c8m1_apartment,5,22.4,22.4,22.5,,22-28,OK
+retirada,sincontacto_fuera_s,todos,5,30.67,28.8,32.73,45.33 (43.73-100),<= 55,OK
+retirada,sincontacto_fuera_s,c8m1_apartment,5,30.67,28.8,32.73,,<= 55,OK
+parados,vida_soldados_s,todos,5,353.75,236.5,358.25,440.25 (353.25-460),,OK
+parados,vida_soldados_s,c8m1_apartment,5,353.75,236.5,358.25,,,OK
+parados,parados,todos,5,0,0,0,0 (0-1),,OK
+parados,parados,c8m1_apartment,5,0,0,0,,,OK
+parados,parados_por10min,todos,5,0,0,0,0 (0-1.37),mediana <= 1,OK
+parados,parados_por10min,c8m1_apartment,5,0,0,0,,mediana <= 1,OK
+parados,sin_disparar_pct,todos,5,9.43,0,18.18,14.84 (4.54-16.53),,OK
+parados,sin_disparar_pct,c8m1_apartment,5,9.43,0,18.18,,,OK
+parados,puertas_en_combate,todos,5,0,0,0,0 (0-0),,OK
+parados,puertas_en_combate,c8m1_apartment,5,0,0,0,,,OK
+parados,enganches,todos,5,0,0,0,0 (0-0),,OK
+parados,enganches,c8m1_apartment,5,0,0,0,,,OK
+combate,bots_devueltos,todos,5,55,53,57,101 (80-104),,CAMBIA
+combate,bots_devueltos,c8m1_apartment,5,55,53,57,,,OK
+combate,bots_sin_arma_pct,todos,5,0,0,0,0 (0-0),<= 0,OK
+combate,bots_sin_arma_pct,c8m1_apartment,5,0,0,0,,<= 0,OK
+rush,final_soldados,todos,5,1,1,1,4 (2-4),,CAMBIA
+rush,final_soldados,c8m1_apartment,5,1,1,1,,,OK
+rush,rush_detectado,todos,5,1,0,1,1 (1-1),>= 1,FALLA
+rush,rush_detectado,c8m1_apartment,5,1,0,1,,>= 1,FALLA
+rush,rush_s,todos,4,31.07,13.87,35.93,12.53 (0.27-14.93),,CAMBIA
+rush,rush_s,c8m1_apartment,4,31.07,13.87,35.93,,,OK
+rush,horda_comunes,todos,4,2.5,0,3,13 (1-20),,OK
+rush,horda_comunes,c8m1_apartment,4,2.5,0,3,,,OK
+rush,final_aparece_a_u,todos,5,227.85,222.97,239.97,2938.59 (2647.53-2960.11),,PEOR
+rush,final_aparece_a_u,c8m1_apartment,5,227.85,222.97,239.97,,,OK
+rush,final_ataca_a_u,todos,5,235.77,224.99,239.97,1364.95 (1309.54-1493.1),,CAMBIA
+rush,final_ataca_a_u,c8m1_apartment,5,235.77,224.99,239.97,,,OK
+rush,final_ataca_antes,todos,5,1,1,1,1 (1-1),>= 1,OK
+rush,final_ataca_antes,c8m1_apartment,5,1,1,1,,>= 1,OK
+rush,puerta_a_tiro_pct,todos,5,0,0,0,50 (25-100),,PEOR
+rush,puerta_a_tiro_pct,c8m1_apartment,5,0,0,0,,,OK
+rush,llegan_s,todos,5,45.87,18.67,62.93,134 (111.47-147.83),,CAMBIA
+rush,llegan_s,c8m1_apartment,5,45.87,18.67,62.93,,,OK
+natural,llegan,todos,2,1,1,1,1 (1-1),,OK
+natural,llegan,c8m1_apartment,2,1,1,1,,,OK
+natural,minutos,todos,2,2.96,2.93,2.99,5.1 (5.05-5.16),,CAMBIA
+natural,minutos,c8m1_apartment,2,2.96,2.93,2.99,,,OK
+natural,emboscadas,todos,2,2,2,2,2 (2-2),,OK
+natural,emboscadas,c8m1_apartment,2,2,2,2,,,OK
+natural,soldados,todos,2,7,7,7,7 (7-7),,OK
+natural,soldados,c8m1_apartment,2,7,7,7,,,OK
+natural,soldados_muertos,todos,2,2,2,2,1.5 (1-2),,OK
+natural,soldados_muertos,c8m1_apartment,2,2,2,2,,,OK
+natural,soldados_retirados,todos,2,5,5,5,3 (3-3),,CAMBIA
+natural,soldados_retirados,c8m1_apartment,2,5,5,5,,,OK
+natural,soldados_al_final,todos,2,0,0,0,2.5 (2-3),,OK
+natural,soldados_al_final,c8m1_apartment,2,0,0,0,,,OK
+natural,especiales_bloqueados_s,todos,2,58.62,50.75,66.5,55.25 (53.5-57),,CAMBIA
+natural,especiales_bloqueados_s,c8m1_apartment,2,58.62,50.75,66.5,,,OK
+natural,bloqueo_sin_combate_s,todos,2,18.38,13.25,23.5,0.75 (0-1.5),,PEOR
+natural,bloqueo_sin_combate_s,c8m1_apartment,2,18.38,13.25,23.5,,,OK
+natural,bloqueo_sin_combate_max_s,todos,2,12.5,7,18,0.62 (0-1.25),<= 40,PEOR
+natural,bloqueo_sin_combate_max_s,c8m1_apartment,2,12.5,7,18,,<= 40,OK
+natural,bots_muertos,todos,2,0,0,0,0 (0-0),,OK
+natural,bots_muertos,c8m1_apartment,2,0,0,0,,,OK
+natural,bots_incapacitados,todos,2,0,0,0,2 (1-3),,OK
+natural,bots_incapacitados,c8m1_apartment,2,0,0,0,,,OK
+natural,vida_bots_final,todos,2,278,249,307,221.5 (202-241),,OK
+natural,vida_bots_final,c8m1_apartment,2,278,249,307,,,OK
+natural,empujones,todos,2,0.5,0,1,1.5 (1-2),,CAMBIA
+natural,empujones,c8m1_apartment,2,0.5,0,1,,,OK
+combate,dps_escuadra,todos,5,0.12,0.03,0.77,0.97 (0.6-1.93),,CAMBIA
+combate,dps_escuadra,c8m1_apartment,5,0.12,0.03,0.77,,,OK
+combate,vida_grupo_pct_min,todos,5,1.88,0.5,11.48,14.6 (8.98-28.88),,CAMBIA
+combate,vida_grupo_pct_min,c8m1_apartment,5,1.88,0.5,11.48,,,OK
+combate,reparto_dano_granadero,todos,5,0,0,52.17,63.89 (38.09-82.68),,CAMBIA
+combate,reparto_dano_granadero,c8m1_apartment,5,0,0,52.17,,,OK
+combate,reparto_fuego_granadero,todos,5,0,0,25.12,7.25 (0-19.9),,OK
+combate,reparto_fuego_granadero,c8m1_apartment,5,0,0,25.12,,,OK
+combate,reparto_dano_francotirador,todos,5,0,0,15.22,0 (0-5.03),,OK
+combate,reparto_dano_francotirador,c8m1_apartment,5,0,0,15.22,,,OK
+combate,reparto_fuego_francotirador,todos,5,0,0,25.12,1.14 (0-22.83),,OK
+combate,reparto_fuego_francotirador,c8m1_apartment,5,0,0,25.12,,,OK
+combate,reparto_dano_asalto,todos,5,100,0,100,31.94 (8.55-52.81),,CAMBIA
+combate,reparto_dano_asalto,c8m1_apartment,5,100,0,100,,,OK
+combate,reparto_fuego_asalto,todos,5,100,45.97,100,74.05 (45.74-97.54),,CAMBIA
+combate,reparto_fuego_asalto,c8m1_apartment,5,100,45.97,100,,,OK
+combate,reparto_dano_fusilero,todos,5,0,0,100,5.2 (0-11.97),,OK
+combate,reparto_dano_fusilero,c8m1_apartment,5,0,0,100,,,OK
+combate,reparto_fuego_fusilero,todos,5,0,0,33.33,10.28 (0-22.87),,OK
+combate,reparto_fuego_fusilero,c8m1_apartment,5,0,0,33.33,,,OK
+combate,duracion_s,todos,5,120.2,120,120.2,120 (120-120.2),,OK
+combate,duracion_s,c8m1_apartment,5,120.2,120,120.2,,,OK
+combate,soldados_muertos,todos,5,1,1,2,1 (0-2),,OK
+combate,soldados_muertos,c8m1_apartment,5,1,1,2,,,OK
+combate,primer_disparo_s,todos,5,2.2,1.4,4,1.9 (1.6-9.8),,OK
+combate,primer_disparo_s,c8m1_apartment,5,2.2,1.4,4,,,OK
+combate,dps_granadero,todos,5,0,0,3.56,0.73 (0.38-1.23),,CAMBIA
+combate,dps_granadero,c8m1_apartment,5,0,0,3.56,,,OK
+combate,dps_francotirador,todos,5,0,0,1.1,0 (0-0.07),,OK
+combate,dps_francotirador,c8m1_apartment,5,0,0,1.1,,,OK
+combate,dps_asalto,todos,5,0.32,0,1.7,0.21 (0.08-1.2),,OK
+combate,dps_asalto,c8m1_apartment,5,0.32,0,1.7,,,OK
+combate,dps_fusilero,todos,5,0,0,0.71,0.07 (0-0.37),,OK
+combate,dps_fusilero,c8m1_apartment,5,0,0,0.71,,,OK
+combate,asalto_absorbido_pct,todos,5,43.77,0,48.61,43.29 (28.91-84.56),,OK
+combate,asalto_absorbido_pct,c8m1_apartment,5,43.77,0,48.61,,,OK
+combate,asalto_fuego_x,todos,2,3.88,0.3,7.47,9.46 (1.4-118.92),,OK
+combate,asalto_fuego_x,c8m1_apartment,2,3.88,0.3,7.47,,,OK
+coste,avisos_min_base,todos,1,2,2,2,0 (0-0),,CAMBIA
+coste,avisos_min_base,c8m1_apartment,1,2,2,2,,,OK
+coste,avisos_min,todos,1,6.51,6.51,6.51,39.77 (39.77-39.77),,OK
+coste,avisos_min,c8m1_apartment,1,6.51,6.51,6.51,,,OK
+coste,max_ms_base,todos,1,1.67,1.67,1.67,0 (0-0),,CAMBIA
+coste,max_ms_base,c8m1_apartment,1,1.67,1.67,1.67,,,OK
+coste,max_ms_aparicion,todos,1,7.84,7.84,7.84,8.83 (8.83-8.83),<= 12,OK
+coste,max_ms_aparicion,c8m1_apartment,1,7.84,7.84,7.84,,<= 12,OK
+coste,max_ms,todos,1,3.02,3.02,3.02,5.36 (5.36-5.36),<= 8,OK
+coste,max_ms,c8m1_apartment,1,3.02,3.02,3.02,,<= 8,OK
+coste,p95_ms,todos,1,2.89,2.89,2.89,3.36 (3.36-3.36),,CAMBIA
+coste,p95_ms,c8m1_apartment,1,2.89,2.89,2.89,,,OK

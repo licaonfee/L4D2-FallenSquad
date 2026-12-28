@@ -1,0 +1,42 @@
+# Resultado de py tareas.py compilar: se regenera en cada compilación y se publica en el Workshop.
+/fallen_squad.vpk
+
+# Contenido de Valve: modelos y texturas extraídos del juego, lo que los scripts generan a partir
+# de ellos y los modelos y materiales del addon que salen de ahí. Cada uno los genera desde su
+# copia del juego siguiendo fuente_modelos/README.md.
+/fuente_modelos/extraido/
+/fuente_modelos/decompilado/
+/fuente_modelos/texturas/
+/fallen_squad/models/
+/fallen_squad/materials/
+
+# Resultados locales de la bateria y de py tareas.py medir (resultados/<version>/, con la consola
+# completa), los graficos que genera py tareas.py graficos y registros sueltos.
+/resultados/
+*.csv
+*.log
+
+# Registro de pruebas por version: lo que py tareas.py bateria --registrar y py tareas.py medir
+# --registrar guardan en pruebas/<version>/.
+!/pruebas/**/*.csv
+
+# Entorno de Python (py tareas.py entorno).
+/.venv/
+__pycache__/
+*.pyc
+
+# Sistema y editores.
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.vs/
+.idea/
+*.bak
+*.tmp
+*~
+
+# Configuración local de asistentes.
+.claude/
+CLAUDE.md
+CLAUDE.local.md

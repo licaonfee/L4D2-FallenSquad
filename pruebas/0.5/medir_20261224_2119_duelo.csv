@@ -1,0 +1,13 @@
+Prueba,Modo,Duracion,Ataque,Soldado,PrimerDisparo,Vivo,Muere,DanoHecho,Impactos,Disparos,DanoHechoSeg,Recibido,Vida,Bruto,RecibidoSeg,Absorbido
+1,duelo,90.1,0.0,granadero/lanzagranadas,0.7,90.1,False,248,32,88,2.75,892.0,1200,866.0,9.9,0
+2,duelo,10.7,0.0,granadero/lanzagranadas,0.8,10.7,True,35,4,11,3.27,1200.0,1200,1176.0,112.1,0
+3,duelo,12.8,0.0,granadero/lanzagranadas,0.7,12.8,True,72,9,9,5.62,1200.0,1200,1189.0,93.8,0
+4,duelo,14.9,0.0,francotirador/caza,0.7,14.9,True,9,1,6,0.6,1200.0,1200,1187.0,80.5,0
+5,duelo,19.5,0.0,francotirador/caza,0.8,19.5,True,36,4,10,1.85,1200.0,1200,1168.0,61.5,0
+6,duelo,35.7,0.0,francotirador/caza,0.8,35.7,True,36,4,14,1.01,1200.0,1200,1170.0,33.6,0
+7,duelo,12.0,0.0,asalto/escopeta,0.8,12.0,True,12,4,10,1.0,2400.0,2400,4483.0,200.0,46
+8,duelo,20.3,0.0,asalto/escopeta,1.4,20.3,True,37,12,15,1.82,2400.0,2400,4471.0,118.2,46
+9,duelo,90.1,0.0,asalto/escopeta,0.8,90.1,False,145,59,66,1.61,0.0,2400,0.0,0.0,0
+10,duelo,18.4,0.0,fusilero/smg,0.7,18.4,True,3,1,17,0.16,1200.0,1200,1172.0,65.2,0
+11,duelo,20.5,0.0,fusilero/smg,0.8,20.5,True,0,0,31,0.0,1200.0,1200,1176.0,58.5,0
+12,duelo,17.9,0.0,fusilero/smg,1.3,17.9,True,9,3,30,0.5,1200.0,1200,1169.0,67.0,0

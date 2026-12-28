@@ -1,0 +1,25 @@
+[h2]Versión 0.6[/h2]
+[list]
+[*][b]Animaciones más naturales:[/b] giros suaves, sin cambios bruscos entre quieto, andar y correr, y disparo y recarga sin temblores.
+[*][b]Cada papel elige a su presa:[/b] el asalto, al que tiene menos vida; el fusilero reparte el daño; el granadero, donde estáis juntos o junto a un caído; el francotirador, al que tiene más vida.
+[*][b]Francotirador renovado:[/b] siempre con rifle de caza y mira láser, dispara desde nidos altos, espera a afinar la puntería y guarda una molotov.
+[*][b]Fusilero:[/b] M16 o AK47 y fuego de supresión contra quien hiere a otro soldado.
+[*][b]Retirada más rápida[/b], al ritmo de los especiales: la emboscada ya no los bloquea tanto tiempo.
+[*][b]Ajustes desde el chat con !fs[/b] y nuevo ajuste [b]loot[/b].
+[*][b]Correcciones:[/b] la emboscada del refugio ya no desaparece al empezar un final; en The Passing ya no apuntan a los personajes del primer juego; al empezar la emboscada atacan todos, no solo uno; un soldado ya no se queda quieto recibiendo disparos.
+[/list]
+Todos los cambios: https://github.com/licaonfee/L4D2-FallenSquad/blob/main/CHANGELOG.md
+
+[hr][/hr]
+
+[h2]Version 0.6[/h2]
+[list]
+[*][b]More natural animations:[/b] smooth turning, no more snapping between standing, walking and running, and no shaking when shooting or reloading.
+[*][b]Each role picks its prey:[/b] the assault goes for the weakest; the rifleman spreads the damage; the grenadier aims where you bunch up or next to a downed survivor; the sniper goes for the healthiest.
+[*][b]Reworked sniper:[/b] always a hunting rifle with a laser sight, fires from high nests, waits until his aim settles and saves a molotov.
+[*][b]Rifleman:[/b] M16 or AK47, and suppressive fire on whoever hurts another soldier.
+[*][b]Faster retreat[/b], in step with the specials: the ambush no longer holds them back for as long.
+[*][b]Settings from the chat with !fs[/b] and a new [b]loot[/b] setting.
+[*][b]Fixes:[/b] the saferoom ambush no longer vanishes when a finale starts; in The Passing they no longer target the first game's characters; when the ambush starts they all attack, not just one; a soldier no longer stands still taking fire.
+[/list]
+Full changelog: https://github.com/licaonfee/L4D2-FallenSquad/blob/main/CHANGELOG.md

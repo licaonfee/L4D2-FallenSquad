@@ -1,0 +1,63 @@
+{
+  "version": "0.5",
+  "fecha": "2026-12-24 22:12",
+  "duracion_min": 54,
+  "pruebas": [
+    "puertas",
+    "escalada",
+    "retirada",
+    "combate",
+    "coste",
+    "rush",
+    "natural"
+  ],
+  "mapas": [
+    "c2m1_highway"
+  ],
+  "dificultad": "normal",
+  "repeticiones": 5,
+  "repeticiones_natural": 2,
+  "rapida": false,
+  "tandas": [
+    {
+      "mapa": "c2m1_highway",
+      "prueba": "puertas",
+      "resultado": "ok"
+    },
+    {
+      "mapa": "c2m1_highway",
+      "prueba": "escalada",
+      "resultado": "ok"
+    },
+    {
+      "mapa": "c2m1_highway",
+      "prueba": "retirada",
+      "resultado": "ok"
+    },
+    {
+      "mapa": "c2m1_highway",
+      "prueba": "combate",
+      "resultado": "ok"
+    },
+    {
+      "mapa": "c2m1_highway",
+      "prueba": "coste",
+      "resultado": "ok"
+    },
+    {
+      "mapa": "c2m1_highway",
+      "prueba": "rush",
+      "resultado": "ok"
+    },
+    {
+      "mapa": "c2m1_highway",
+      "prueba": "natural",
+      "resultado": "ok"
+    },
+    {
+      "mapa": "c2m1_highway",
+      "prueba": "natural",
+      "resultado": "ok"
+    }
+  ]
+}

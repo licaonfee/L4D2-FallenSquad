@@ -1,0 +1,173 @@
+Prueba,Metrica,Mapa,N,Mediana,Min,Max,Referencia,Criterio,Estado
+puertas,probadas,todos,1,9,9,9,9 (9-9),,OK
+puertas,probadas,c1m2_streets,1,9,9,9,,,OK
+puertas,cruzadas_pct,todos,1,88.89,88.89,88.89,100 (100-100),>= 100,FALLA
+puertas,cruzadas_pct,c1m2_streets,1,88.89,88.89,88.89,,>= 100,FALLA
+puertas,tiempo_cruce_s,todos,1,5.07,5.07,5.07,5.87 (5.87-5.87),,OK
+puertas,tiempo_cruce_s,c1m2_streets,1,5.07,5.07,5.07,,,OK
+puertas,tiempo_cruce_max_s,todos,1,7.5,7.5,7.5,6.13 (6.13-6.13),<= 10,PEOR
+puertas,tiempo_cruce_max_s,c1m2_streets,1,7.5,7.5,7.5,,<= 10,OK
+puertas,golpes_por_rotura,todos,1,1.5,1.5,1.5,2 (2-2),,CAMBIA
+puertas,golpes_por_rotura,c1m2_streets,1,1.5,1.5,1.5,,,OK
+puertas,rotas,todos,1,4,4,4,8 (8-8),,CAMBIA
+puertas,rotas,c1m2_streets,1,4,4,4,,,OK
+puertas,abiertas,todos,1,4,4,4,0 (0-0),,CAMBIA
+puertas,abiertas,c1m2_streets,1,4,4,4,,,OK
+puertas,sin_intentar,todos,1,0,0,0,0 (0-0),,OK
+puertas,sin_intentar,c1m2_streets,1,0,0,0,,,OK
+puertas,a_la_vista,todos,1,0,0,0,0 (0-0),,OK
+puertas,a_la_vista,c1m2_streets,1,0,0,0,,,OK
+puertas,atascados_al_aparecer,todos,1,0,0,0,0 (0-0),,OK
+puertas,atascados_al_aparecer,c1m2_streets,1,0,0,0,,,OK
+puertas,protegidas_tocadas,todos,1,0,0,0,0 (0-0),<= 0,OK
+puertas,protegidas_tocadas,c1m2_streets,1,0,0,0,,<= 0,OK
+escalada,subidas_probadas,todos,1,8,8,8,8 (8-8),,OK
+escalada,subidas_probadas,c1m2_streets,1,8,8,8,,,OK
+escalada,trepan,todos,1,7,7,7,6 (6-6),,CAMBIA
+escalada,trepan,c1m2_streets,1,7,7,7,,,OK
+escalada,llegan_pct,todos,1,100,100,100,100 (100-100),,OK
+escalada,llegan_pct,c1m2_streets,1,100,100,100,,,OK
+escalada,tiempo_subida_s,todos,1,3.6,3.6,3.6,2.67 (2.67-2.67),,PEOR
+escalada,tiempo_subida_s,c1m2_streets,1,3.6,3.6,3.6,,,OK
+escalada,enganches_por_trepada,todos,1,0,0,0,0 (0-0),,OK
+escalada,enganches_por_trepada,c1m2_streets,1,0,0,0,,,OK
+escalada,muertes_trepando,todos,1,3,3,3,3 (3-3),,OK
+escalada,muertes_trepando,c1m2_streets,1,3,3,3,,,OK
+escalada,cadaveres_colgados,todos,1,0,0,0,0 (0-0),<= 0,OK
+escalada,cadaveres_colgados,c1m2_streets,1,0,0,0,,<= 0,OK
+escalada,cadaveres_sin_comprobar,todos,1,0,0,0,0 (0-0),,OK
+escalada,cadaveres_sin_comprobar,c1m2_streets,1,0,0,0,,,OK
+retirada,atras_fuera_s,todos,5,6.4,1.33,6.93,1.33 (1.33-1.6),<= 6,FALLA
+retirada,atras_fuera_s,c1m2_streets,5,6.4,1.33,6.93,,<= 6,FALLA
+retirada,atras_especiales_s,todos,5,6.4,1.33,6.93,1.33 (1.33-1.6),<= 6,FALLA
+retirada,atras_especiales_s,c1m2_streets,5,6.4,1.33,6.93,,<= 6,FALLA
+retirada,especiales_bloqueados,todos,10,1,1,1,1 (1-1),>= 1,OK
+retirada,especiales_bloqueados,c1m2_streets,10,1,1,1,,>= 1,OK
+retirada,atras_van_al_refugio,todos,5,1,1,1,1 (1-1),>= 1,OK
+retirada,atras_van_al_refugio,c1m2_streets,5,1,1,1,,>= 1,OK
+retirada,refugio_fuera_s,todos,5,6.67,4.27,6.93,4.27 (4.1-4.53),<= 6,FALLA
+retirada,refugio_fuera_s,c1m2_streets,5,6.67,4.27,6.93,,<= 6,FALLA
+retirada,refugio_especiales_s,todos,5,6.67,4.27,6.93,4.27 (4.1-4.53),<= 6,FALLA
+retirada,refugio_especiales_s,c1m2_streets,5,6.67,4.27,6.93,,<= 6,FALLA
+retirada,refugio_desaparecen,todos,5,1,1,1,1 (1-1),>= 1,OK
+retirada,refugio_desaparecen,c1m2_streets,5,1,1,1,,>= 1,OK
+retirada,borrado_antes_vuelve_cola,todos,5,1,1,1,1 (1-1),>= 1,OK
+retirada,borrado_antes_vuelve_cola,c1m2_streets,5,1,1,1,,>= 1,OK
+retirada,borrado_despues_se_retira,todos,5,1,1,1,1 (1-1),>= 1,OK
+retirada,borrado_despues_se_retira,c1m2_streets,5,1,1,1,,>= 1,OK
+retirada,sincontacto_retirada_s,todos,5,31.47,22.4,38,35 (34.93-35.1),22-28,FALLA
+retirada,sincontacto_retirada_s,c1m2_streets,5,31.47,22.4,38,,22-28,FALLA
+retirada,sincontacto_fuera_s,todos,5,42.67,29.33,46.67,45.33 (43.73-100),<= 55,OK
+retirada,sincontacto_fuera_s,c1m2_streets,5,42.67,29.33,46.67,,<= 55,OK
+parados,vida_soldados_s,todos,5,222.5,141.75,302.75,440.25 (353.25-460),,CAMBIA
+parados,vida_soldados_s,c1m2_streets,5,222.5,141.75,302.75,,,OK
+parados,parados,todos,5,0,0,2,0 (0-1),,OK
+parados,parados,c1m2_streets,5,0,0,2,,,OK
+parados,parados_por10min,todos,5,0,0,4.49,0 (0-1.37),mediana <= 1,OK
+parados,parados_por10min,c1m2_streets,5,0,0,4.49,,mediana <= 1,OK
+parados,sin_disparar_pct,todos,5,12.66,7.39,20.48,14.84 (4.54-16.53),,OK
+parados,sin_disparar_pct,c1m2_streets,5,12.66,7.39,20.48,,,OK
+parados,puertas_en_combate,todos,5,0,0,1,0 (0-0),,OK
+parados,puertas_en_combate,c1m2_streets,5,0,0,1,,,OK
+parados,enganches,todos,5,0,0,6,0 (0-0),,OK
+parados,enganches,c1m2_streets,5,0,0,6,,,OK
+combate,bots_devueltos,todos,5,12,5,19,101 (80-104),,CAMBIA
+combate,bots_devueltos,c1m2_streets,5,12,5,19,,,OK
+combate,bots_sin_arma_pct,todos,5,0,0,0,0 (0-0),<= 0,OK
+combate,bots_sin_arma_pct,c1m2_streets,5,0,0,0,,<= 0,OK
+rush,final_soldados,todos,4,1,1,2,4 (2-4),,CAMBIA
+rush,final_soldados,c1m2_streets,4,1,1,2,,,OK
+rush,rush_detectado,todos,4,1,1,1,1 (1-1),>= 1,OK
+rush,rush_detectado,c1m2_streets,4,1,1,1,,>= 1,OK
+rush,rush_s,todos,4,24.52,19.2,31.43,12.53 (0.27-14.93),,CAMBIA
+rush,rush_s,c1m2_streets,4,24.52,19.2,31.43,,,OK
+rush,horda_comunes,todos,4,14,13,15,13 (1-20),,OK
+rush,horda_comunes,c1m2_streets,4,14,13,15,,,OK
+rush,final_aparece_a_u,todos,5,137.47,130.68,139.56,2938.59 (2647.53-2960.11),,PEOR
+rush,final_aparece_a_u,c1m2_streets,5,137.47,130.68,139.56,,,OK
+rush,final_ataca_a_u,todos,4,136.98,130.84,139.56,1364.95 (1309.54-1493.1),,CAMBIA
+rush,final_ataca_a_u,c1m2_streets,4,136.98,130.84,139.56,,,OK
+rush,final_ataca_antes,todos,5,1,0,1,1 (1-1),>= 1,FALLA
+rush,final_ataca_antes,c1m2_streets,5,1,0,1,,>= 1,FALLA
+rush,puerta_a_tiro_pct,todos,4,100,100,100,50 (25-100),,OK
+rush,puerta_a_tiro_pct,c1m2_streets,4,100,100,100,,,OK
+rush,llegan_s,todos,5,122.67,68.53,140.63,134 (111.47-147.83),,OK
+rush,llegan_s,c1m2_streets,5,122.67,68.53,140.63,,,OK
+natural,llegan,todos,2,1,1,1,1 (1-1),,OK
+natural,llegan,c1m2_streets,2,1,1,1,,,OK
+natural,minutos,todos,2,12.25,11.68,12.82,5.1 (5.05-5.16),,CAMBIA
+natural,minutos,c1m2_streets,2,12.25,11.68,12.82,,,OK
+natural,emboscadas,todos,2,2,2,2,2 (2-2),,OK
+natural,emboscadas,c1m2_streets,2,2,2,2,,,OK
+natural,soldados,todos,2,5.5,5,6,7 (7-7),,CAMBIA
+natural,soldados,c1m2_streets,2,5.5,5,6,,,OK
+natural,soldados_muertos,todos,2,3,3,3,1.5 (1-2),,CAMBIA
+natural,soldados_muertos,c1m2_streets,2,3,3,3,,,OK
+natural,soldados_retirados,todos,2,2.5,2,3,3 (3-3),,CAMBIA
+natural,soldados_retirados,c1m2_streets,2,2.5,2,3,,,OK
+natural,soldados_al_final,todos,2,0,0,0,2.5 (2-3),,OK
+natural,soldados_al_final,c1m2_streets,2,0,0,0,,,OK
+natural,especiales_bloqueados_s,todos,2,124,101.5,146.5,55.25 (53.5-57),,CAMBIA
+natural,especiales_bloqueados_s,c1m2_streets,2,124,101.5,146.5,,,OK
+natural,bloqueo_sin_combate_s,todos,2,13.75,7.75,19.75,0.75 (0-1.5),,PEOR
+natural,bloqueo_sin_combate_s,c1m2_streets,2,13.75,7.75,19.75,,,OK
+natural,bloqueo_sin_combate_max_s,todos,2,9.38,6.5,12.25,0.62 (0-1.25),<= 40,PEOR
+natural,bloqueo_sin_combate_max_s,c1m2_streets,2,9.38,6.5,12.25,,<= 40,OK
+natural,bots_muertos,todos,2,0,0,0,0 (0-0),,OK
+natural,bots_muertos,c1m2_streets,2,0,0,0,,,OK
+natural,bots_incapacitados,todos,2,1,1,1,2 (1-3),,OK
+natural,bots_incapacitados,c1m2_streets,2,1,1,1,,,OK
+natural,vida_bots_final,todos,2,288,269,307,221.5 (202-241),,OK
+natural,vida_bots_final,c1m2_streets,2,288,269,307,,,OK
+natural,empujones,todos,2,9.5,9,10,1.5 (1-2),,CAMBIA
+natural,empujones,c1m2_streets,2,9.5,9,10,,,OK
+combate,dps_escuadra,todos,5,2.27,1.5,3.38,0.97 (0.6-1.93),,CAMBIA
+combate,dps_escuadra,c1m2_streets,5,2.27,1.5,3.38,,,OK
+combate,vida_grupo_pct_min,todos,5,33.98,22.5,50.66,14.6 (8.98-28.88),,CAMBIA
+combate,vida_grupo_pct_min,c1m2_streets,5,33.98,22.5,50.66,,,OK
+combate,reparto_dano_granadero,todos,5,55.41,27.41,71.11,63.89 (38.09-82.68),,OK
+combate,reparto_dano_granadero,c1m2_streets,5,55.41,27.41,71.11,,,OK
+combate,reparto_fuego_granadero,todos,5,20,20,22.16,7.25 (0-19.9),,CAMBIA
+combate,reparto_fuego_granadero,c1m2_streets,5,20,20,22.16,,,OK
+combate,reparto_dano_francotirador,todos,5,14.58,0,33.33,0 (0-5.03),,CAMBIA
+combate,reparto_dano_francotirador,c1m2_streets,5,14.58,0,33.33,,,OK
+combate,reparto_fuego_francotirador,todos,5,20,11.34,20,1.14 (0-22.83),,OK
+combate,reparto_fuego_francotirador,c1m2_streets,5,20,11.34,20,,,OK
+combate,reparto_dano_asalto,todos,5,21.48,15.69,28.12,31.94 (8.55-52.81),,OK
+combate,reparto_dano_asalto,c1m2_streets,5,21.48,15.69,28.12,,,OK
+combate,reparto_fuego_asalto,todos,5,40,40,44.33,74.05 (45.74-97.54),,CAMBIA
+combate,reparto_fuego_asalto,c1m2_streets,5,40,40,44.33,,,OK
+combate,reparto_dano_fusilero,todos,5,8.89,6.25,17.78,5.2 (0-11.97),,OK
+combate,reparto_dano_fusilero,c1m2_streets,5,8.89,6.25,17.78,,,OK
+combate,reparto_fuego_fusilero,todos,5,20,20,22.16,10.28 (0-22.87),,OK
+combate,reparto_fuego_fusilero,c1m2_streets,5,20,20,22.16,,,OK
+combate,duracion_s,todos,5,90.3,59.6,120,120 (120-120.2),,CAMBIA
+combate,duracion_s,c1m2_streets,5,90.3,59.6,120,,,OK
+combate,soldados_muertos,todos,5,4,3,4,1 (0-2),,CAMBIA
+combate,soldados_muertos,c1m2_streets,5,4,3,4,,,OK
+combate,primer_disparo_s,todos,5,6.4,3.8,9,1.9 (1.6-9.8),,OK
+combate,primer_disparo_s,c1m2_streets,5,6.4,3.8,9,,,OK
+combate,dps_granadero,todos,5,1.1,0.62,2.38,0.73 (0.38-1.23),,OK
+combate,dps_granadero,c1m2_streets,5,1.1,0.62,2.38,,,OK
+combate,dps_francotirador,todos,5,0.44,0,1.47,0 (0-0.07),,CAMBIA
+combate,dps_francotirador,c1m2_streets,5,0.44,0,1.47,,,OK
+combate,dps_asalto,todos,5,0.68,0.49,1.88,0.21 (0.08-1.2),,OK
+combate,dps_asalto,c1m2_streets,5,0.68,0.49,1.88,,,OK
+combate,dps_fusilero,todos,5,0.7,0.39,1.2,0.07 (0-0.37),,CAMBIA
+combate,dps_fusilero,c1m2_streets,5,0.7,0.39,1.2,,,OK
+combate,asalto_fuego_x,todos,5,1.55,0.93,2.64,9.46 (1.4-118.92),,OK
+combate,asalto_fuego_x,c1m2_streets,5,1.55,0.93,2.64,,,OK
+combate,asalto_absorbido_pct,todos,5,48.78,8.68,71.86,43.29 (28.91-84.56),,OK
+combate,asalto_absorbido_pct,c1m2_streets,5,48.78,8.68,71.86,,,OK
+coste,avisos_min_base,todos,1,3,3,3,0 (0-0),,CAMBIA
+coste,avisos_min_base,c1m2_streets,1,3,3,3,,,OK
+coste,avisos_min,todos,1,35.66,35.66,35.66,39.77 (39.77-39.77),,OK
+coste,avisos_min,c1m2_streets,1,35.66,35.66,35.66,,,OK
+coste,max_ms_base,todos,1,2.03,2.03,2.03,0 (0-0),,CAMBIA
+coste,max_ms_base,c1m2_streets,1,2.03,2.03,2.03,,,OK
+coste,max_ms_aparicion,todos,1,7.91,7.91,7.91,8.83 (8.83-8.83),<= 12,OK
+coste,max_ms_aparicion,c1m2_streets,1,7.91,7.91,7.91,,<= 12,OK
+coste,max_ms,todos,1,7.18,7.18,7.18,5.36 (5.36-5.36),<= 8,PEOR
+coste,max_ms,c1m2_streets,1,7.18,7.18,7.18,,<= 8,OK
+coste,p95_ms,todos,1,3.55,3.55,3.55,3.36 (3.36-3.36),,CAMBIA
+coste,p95_ms,c1m2_streets,1,3.55,3.55,3.55,,,OK
