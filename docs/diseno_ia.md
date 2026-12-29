@@ -210,4 +210,4 @@ Los textos del chat salen en español a quien tiene el juego en `spanish` o `lat
 
 - En mapas muy abiertos pasan poco tiempo en estado de fuego y pueden parecer menos agresivos.
 - El francotirador no siempre encuentra tejados; cuando dispara desde uno, lo hace poco.
-- Con solo scripts no se puede reducir el soldado a una sola entidad sin perder la IA y los impactos, o las animaciones con arma.
+- El soldado son varias entidades (común oculto, esqueleto, cuerpo y arma). Un común puede reproducir las animaciones con arma por sí mismo, pero falta resolver la velocidad, la puntería y sus animaciones propias: ver *Una sola entidad* en [modelo_animaciones.md](modelo_animaciones.md#una-sola-entidad).

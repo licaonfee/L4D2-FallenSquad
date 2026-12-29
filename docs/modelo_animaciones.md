@@ -2,7 +2,12 @@
 
 ## Cómo se compone un soldado
 
-Un infectado común no puede llevar armas ni animaciones de superviviente, así que cada soldado son varias entidades (`MakeBody`, `Dress`, `MakeSoldierBody` en `fallen_squad.nut`):
+El VScript de L4D2 no puede crear un tipo de enemigo nuevo, solo usar las entidades que trae el juego:
+
+- Un `prop_dynamic` se anima a voluntad, pero no camina por la malla de navegación, no recibe balas y los bots no lo ven como amenaza.
+- Un infectado común sí hace todo eso, pero sus animaciones las elige la IA del juego entre las de su modelo, que son de zombi, y no lleva armas.
+
+Por eso cada soldado son varias entidades: el común hace de cuerpo para el juego (se mueve, recibe daño y muere) y un esqueleto de superviviente aparte pone la animación que se ve (en [Una sola entidad](#una-sola-entidad) está lo que se sabe de quitar el esqueleto). Lo que un común no sabe hacer (disparar, apuntar, curarse, lanzar granadas) lo hace el mod por script. Se crean en `MakeBody`, `Dress` y `MakeSoldierBody` (`spawn.nut`):
 
 1. **Infectado común oculto** (`u.ent`).
    - Lleva la IA, la búsqueda de caminos (`CommandABot`), la vida y los impactos. Los bots le disparan y el director lo cuenta.
@@ -73,6 +78,23 @@ Son modelos del juego modificados. Se generan desde [fuente_modelos/](../fuente_
 - **Materiales:** `materials/models/fallen_squad/fs_military_upper|lower` (DXT1, `patch` de `common_infected_shared.vmt`). El casco y el chaleco usan el `cim_riot` del juego.
 - **Skins:** las 16 del militar son variantes de cara (solo cambian los materiales de la cabeza); el cuerpo visible usa la 0. `generar_soldado.py` añade al final la del infectado oculto (`SKIN_HIDDEN`, 16), con todos los materiales cambiados por `fs_invisible.vmt` (`$no_draw`), y falla si `FS.SKIN_HIDDEN` de `core.nut` no coincide. Como `$renamematerial` cambia el nombre en el sitio, cada fila de `$texturegroup` usa ya `fs_military_upper|lower` y nombra los 9 materiales de las mallas.
 - El antidisturbios ignora el tinte (`m_clrRender`) y el militar no tiene variantes de cuerpo ni tinte: cualquier cambio de aspecto pasa por recompilar con materiales propios.
+
+## Una sola entidad
+
+El común puede reproducir él mismo las animaciones de superviviente si su modelo las incluye (`$includemodel "survivors/anim_namvet.mdl"` en el QC del soldado; los huesos coinciden por nombre). Comprobado en el juego con un común que llevaba ese modelo y una secuencia forzada con `SetSequence` en cada tick:
+
+- **La IA no pisa la secuencia.** Se mantuvo en todos los ticks salvo el primero, andando, quieto y agachado. Al dejar de forzarla, la IA la cambia en cuanto el común cambia de actividad.
+- **El movimiento no depende de la secuencia.** Con `Idle_Standing_Rifle` forzada el común sigue la ruta de `CommandABot` a la velocidad normal (se desliza sin mover las piernas), así que la secuencia de correr o andar la tiene que elegir el script según la velocidad.
+- **Los huesos del servidor siguen la secuencia**, y con ellos los hitboxes: la cabeza (`GetBoneOrigin` de `ValveBiped.Bip01_Head1`) queda a 60 u del suelo de pie y a 43 u con `Idle_Crouching_Rifle`. Con una sola entidad, agacharse movería los impactos con el cuerpo.
+- **La malla del soldado se deforma bien** con las animaciones de Bill, sin estiramientos visibles (visto con el común quieto: de pie, corriendo en el sitio y agachado).
+
+Lo que queda por resolver antes de cambiar el diseño:
+
+- **Velocidad de reproducción.** La IA ajusta `m_flPlaybackRate` a la velocidad del común (hasta 4 con `Run_Rifle` y 5 con `Walk_Rifle`), así que habría que fijarla por script (`NetProps`) para que las piernas no se aceleren.
+- **Parámetros de pose.** En el modelo combinado el orden lo ponen los modelos incluidos (el del soldado no declara ninguno), así que no coincide con los índices de `fs_skeleton.mdl`. La IA escribe por su cuenta los índices 2 y 3 al moverse (probablemente la dirección de las piernas); falta saber el nombre de cada índice para la puntería (`body_pitch`).
+- **Animaciones propias del común.** Forzar la secuencia en cada tick taparía las de trepar, empujones y tambaleos; habría que detectarlas y no forzar mientras duran.
+- **Arma.** El modelo del soldado no tiene el attachment `weapon_bone`; habría que añadirlo al QC para emparentar el arma al común.
+- **Capas.** El VScript no puede añadir gestos ni capas: disparar y recargar seguirían siendo secuencias de cuerpo entero (`FS_Shoot_*`, `FS_Reload_*`), como ahora.
 
 ## Limitaciones conocidas y mejoras posibles
 
