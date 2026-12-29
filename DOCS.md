@@ -132,12 +132,12 @@ py tareas.py preview herramientas/captura_motel.jpg workshop/preview.jpg
 
 Los modelos y materiales del addon (`fallen_squad/models/` y `fallen_squad/materials/`) derivan de los del juego, así que no están en el repositorio: cada uno los genera desde su copia del juego con [fuente_modelos/](fuente_modelos/). Hace falta una vez antes de la primera compilación y otra cada vez que se cambie el aspecto o las animaciones:
 
-- `py tareas.py soldado` ([generar_soldado.py](fuente_modelos/generar_soldado.py)): crea `fs_soldier.mdl` y `fs_soldier_oculto.mdl` (militar de L4D1 con casco y chaleco del antidisturbios y las texturas del uniforme recoloreadas) y sus materiales, los compila y los mueve al addon. Necesita `VTFCmd.exe` de VTFLib (con `--vtfcmd`, con la variable de entorno `VTFCMD` o en el `PATH`) y `bin\studiomdl.exe` del juego. Deja los registros de compilación en `decompilado\` (se cambia con `--registros`).
+- `py tareas.py soldado` ([generar_soldado.py](fuente_modelos/generar_soldado.py)): crea `fs_soldier.mdl` (militar de L4D1 con casco y chaleco del antidisturbios, las texturas del uniforme recoloreadas y una skin invisible para el cuerpo oculto) y sus materiales, los compila y los mueve al addon. Necesita `VTFCmd.exe` de VTFLib (con `--vtfcmd`, con la variable de entorno `VTFCMD` o en el `PATH`) y `bin\studiomdl.exe` del juego. Deja los registros de compilación en `decompilado\` (se cambia con `--registros`).
 - `py tareas.py esqueleto` ([generar_esqueleto.py](fuente_modelos/generar_esqueleto.py)): crea el QC del esqueleto `fs_skeleton` (secuencias de disparo y recarga de cuerpo entero), lo compila y lo mueve al addon.
 
 Para revisarlos a ojo, `py tareas.py blender` ([ver_en_blender.py](fuente_modelos/ver_en_blender.py), opcional) importa el soldado y sus animaciones en Blender con Blender Source Tools y deja un `.blend` y un `.glb` en `decompilado\blender\`.
 
-Los dos generadores usan modelos y texturas del juego extraídos y descompilados con Crowbar (`decompilado/`, `extraido/`, `texturas/`), que tampoco están en el repositorio: los pasos para obtenerlos, y las órdenes exactas para generar y compilar, están en [fuente_modelos/README.md](fuente_modelos/README.md). Los detalles (huesos, secuencias, materiales `$no_draw` del cuerpo oculto) están en [docs/modelo_animaciones.md](docs/modelo_animaciones.md).
+Los dos generadores usan modelos y texturas del juego extraídos y descompilados con Crowbar (`decompilado/`, `extraido/`, `texturas/`), que tampoco están en el repositorio: los pasos para obtenerlos, y las órdenes exactas para generar y compilar, están en [fuente_modelos/README.md](fuente_modelos/README.md). Los detalles (huesos, secuencias, skin `$no_draw` del cuerpo oculto) están en [docs/modelo_animaciones.md](docs/modelo_animaciones.md).
 
 ## Créditos
 

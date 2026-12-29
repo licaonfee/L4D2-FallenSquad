@@ -21,10 +21,10 @@ FS.Reveal <- function(u)
 		u.hand = { cls = u.active.w.cls, pos = u.gun.GetOrigin(), ang = u.gun.GetAngles() };
 	if (u.ent.IsValid())
 	{
-		u.ent.SetModel(SOLDIER);		// el oculto no se dibuja (ver MODEL)
+		// Ya es el modelo del soldado: basta con la skin que se dibuja (ver SKIN_HIDDEN).
 		NetProps.SetPropFloat(u.ent, "m_fadeMinDist", -1.0);
 		NetProps.SetPropFloat(u.ent, "m_fadeMaxDist", 0.0);
-		MatchLook(u.ent);
+		MatchLook(u.ent, 0);
 		DoEntFire("!self", "EnableShadow", "", 0.0, null, u.ent);
 	}
 	Remove(u.body);

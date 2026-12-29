@@ -2,15 +2,16 @@
 
 local FS = ::FallenSquad;
 
-// Cuerpo oculto que recibe las balas: el mismo soldado (huesos, hitboxes, secuencias) con
-// materiales que no se dibujan. Con solo el desvanecido por distancia, en cuerpo a cuerpo
-// se veia un segundo soldado dando punetazos. Al mostrar su muerte (Reveal) pasa a SOLDIER.
-FS.MODEL <- "models/fallen_squad/fs_soldier_oculto.mdl";
 FS.GENDER_FALLEN <- 14;
 FS.SKELETON <- "models/fallen_squad/fs_skeleton.mdl";
 // Militar de L4D1 con casco y chaleco antidisturbios, uniforme gris y brazaletes rojos
-// (fuente_modelos\generar_soldado.py): no se confunde con los comunes.
+// (fuente_modelos\generar_soldado.py): no se confunde con los comunes. Es a la vez el cuerpo
+// visible, el cadaver y el infectado oculto que recibe las balas.
 FS.SOLDIER <- "models/fallen_squad/fs_soldier.mdl";
+// Skin del infectado oculto: la ultima del modelo, con todos los materiales sin dibujar. Con solo
+// el desvanecido por distancia, en cuerpo a cuerpo se veia un segundo soldado dando punetazos. Al
+// mostrar su muerte (Reveal) pasa a la 0. generar_soldado.py comprueba que el numero coincide.
+FS.SKIN_HIDDEN <- 16;
 FS.LIGHT <- "sprites/glow01.vmt";								// luz de la bomba y punto de la mira laser
 FS.LASER_BEAM <- "effects/laser1.vmt";							// rayo de la mira laser (el material del juego)
 
@@ -43,7 +44,7 @@ FS.Start <- function()
 	Log("modo " + mode + (Active ? ": activo" : ": inactivo"));
 	HoldSpecials(false);		// pudo quedar puesto al salir del mapa en plena emboscada
 
-	foreach (m in [MODEL, SKELETON, SOLDIER, LIGHT, LASER_BEAM]) PrecacheModel(m);
+	foreach (m in [SKELETON, SOLDIER, LIGHT, LASER_BEAM]) PrecacheModel(m);
 	foreach (pool in Radio) foreach (s in pool) PrecacheSound(s);
 	foreach (s in ArmorSounds) PrecacheSound(s);
 	BuildModelTables();
