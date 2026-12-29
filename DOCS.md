@@ -24,6 +24,7 @@ Addon de **Left 4 Dead 2** (VScript). En cada capítulo, un escuadrón de cuatro
 | [pruebas/](pruebas/) | Registro por versión (`pruebas/<versión>/`, en CSV) de la batería de pruebas y de la medición de daño, del que salen los gráficos ([docs/pruebas.md](docs/pruebas.md)). |
 | [requirements.txt](requirements.txt) | Paquetes de Python para los gráficos, las imágenes y las texturas (`py tareas.py entorno` los instala en `.venv/`). |
 | [docs/](docs/) | Documentación técnica: [diseno_ia.md](docs/diseno_ia.md) (comportamiento, IA, configuración, rendimiento), [modelo_animaciones.md](docs/modelo_animaciones.md) (composición del soldado, animaciones y modelos) y [desarrollo.md](docs/desarrollo.md) (compilar, probar y notas del motor) y [pruebas.md](docs/pruebas.md) (cómo correr las pruebas en local, registrarlas por versión y sacar los gráficos). |
+| [adrs/](adrs/) | Decisiones de diseño (ADR): qué se decidió, por qué y qué alternativas se descartaron. Una por archivo, numeradas. |
 
 El repositorio no incluye modelos, texturas, animaciones ni sonidos de Valve, ni nada generado a partir de ellos (ver [.gitignore](.gitignore) y [Créditos](#créditos)). Quedan fuera:
 

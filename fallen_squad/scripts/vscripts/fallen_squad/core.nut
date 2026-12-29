@@ -5,6 +5,8 @@ local FS = ::FallenSquad;
 // Cuerpo oculto que recibe las balas: el mismo soldado (huesos, hitboxes, secuencias) con
 // materiales que no se dibujan. Con solo el desvanecido por distancia, en cuerpo a cuerpo
 // se veia un segundo soldado dando punetazos. Al mostrar su muerte (Reveal) pasa a SOLDIER.
+// No vale una skin invisible de SOLDIER: los trozos que arranca el cuerpo a cuerpo se dibujan
+// con los materiales normales (ver adrs/0001-modelo-oculto-separado.md).
 FS.MODEL <- "models/fallen_squad/fs_soldier_oculto.mdl";
 FS.GENDER_FALLEN <- 14;
 FS.SKELETON <- "models/fallen_squad/fs_skeleton.mdl";
