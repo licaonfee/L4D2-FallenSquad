@@ -1,14 +1,13 @@
-"""Soldado de Fallen Squad (models/fallen_squad/fs_soldier.mdl).
+"""Soldado de Fallen Squad (models/fallen_squad/fs_soldier.mdl y fs_soldier_oculto.mdl).
 
 - El comun militar de L4D1 (decompilado/common_military_male01.qc) con
-- casco y chaleco recortados del antidisturbios de L4D2 (cim_riot.smd), por hueso dominante,
-- uniforme con un recolor de las texturas del juego: gris urbano y brazaletes rojos (VTFCmd), y
-- una skin mas, la ultima, que no se dibuja: la del infectado oculto (FS.SKIN_HIDDEN en core.nut).
+- casco y chaleco recortados del antidisturbios de L4D2 (cim_riot.smd), por hueso dominante, y
+- uniforme con un recolor de las texturas del juego: gris urbano y brazaletes rojos (VTFCmd).
 
-Escribe decompilado/fs_gear.smd (chaleco), fs_H01_*.smd (cabezas con casco) y fs_soldier.qc, las
-texturas en texturas/ y los materiales en el addon; compila con studiomdl y mueve el modelo a
-fallen_squad/models/fallen_squad/. Si faltan los PNG de las texturas del juego en texturas/, antes
-los exporta de extraido/ con VTFCmd.
+Escribe decompilado/fs_gear.smd (chaleco), fs_H01_*.smd (cabezas con casco), fs_soldier.qc y
+fs_soldier_oculto.qc, las texturas en texturas/ y los materiales en el addon; compila con studiomdl
+y mueve los modelos a fallen_squad/models/fallen_squad/. Si faltan los PNG de las texturas del
+juego en texturas/, antes los exporta de extraido/ con VTFCmd.
 """
 
 import argparse
@@ -317,16 +316,15 @@ def qc_soldado():
         i += 1
     if not done_gear or not done_mat:
         raise Fallo("QC: no encontré LowerBody o $cdmaterials")
-    qc = skin_invisible(qc)
     escribir_lineas(DEC / "fs_soldier.qc", qc)
     return qc
 
 
-def materiales(qc):
-    """Materiales de las mallas del QC (todas: cabezas, danadas y LOD), con los nombres que les deja
-    $renamematerial, en el orden en que aparecen."""
-    renames = {m.group(1).lower(): m.group(2) for m in
-               (re.match(r'^\$renamematerial "([^"]+)" "([^"]+)"', x, re.I) for x in qc) if m}
+def qc_oculto(qc, mat_dir):
+    """Modelo del infectado oculto (fs_soldier_oculto.mdl): el mismo soldado (huesos, hitboxes,
+    secuencias y grupos identicos) con todos los materiales cambiados por uno que no se dibuja. El
+    desvanecido por distancia no basta: con la camara pegada a el (cuerpo a cuerpo) el motor lo
+    dibujaba y se veia un segundo soldado dando punetazos."""
     mats = {}
     for line in qc:
         for name in re.findall(r'"([^"]+\.smd)"', line):
@@ -336,44 +334,29 @@ def materiales(qc):
             L = leer_lineas(f)
             j = indice(L, "triangles") + 1
             while j < len(L) and not es(L[j], "end"):
-                m = L[j].strip()
-                m = renames.get(m.lower(), m)
-                mats.setdefault(m.lower(), m)
+                mats.setdefault(L[j].strip().lower(), L[j].strip())
                 j += 4
-    return list(mats.values())
-
-
-def skin_invisible(qc):
-    """Anade al final de las skins del militar (las 16 variantes de cara) una con todos los
-    materiales cambiados por fs_invisible ($no_draw): es la del infectado oculto, que asi usa el
-    mismo modelo que el soldado visible y su cadaver. Con el desvanecido por distancia solo, con la
-    camara pegada a el (cuerpo a cuerpo) el motor lo dibujaba y se veia un segundo soldado dando
-    punetazos. Cada fila de $texturegroup tiene que nombrar todos los materiales: las variantes de
-    cara solo cambiaban los de la cabeza, el resto se completa con los suyos."""
-    start = next((i for i, x in enumerate(qc) if re.match(r'^\$texturegroup', x, re.I)), None)
-    if start is None:
-        raise Fallo("QC: no encontré $texturegroup")
-    end = start + 1
-    while qc[end] != "}":
-        end += 1
-    rows = [re.findall(r'"([^"]+)"', x) for x in qc[start + 2:end]]
-    rows = [r for r in rows if r]
-    cols = rows[0] + [m for m in materiales(qc) if m.lower() not in {c.lower() for c in rows[0]}]
-    rows = [r + cols[len(r):] for r in rows] + [["fs_invisible"] * len(cols)]
-    hidden = len(rows) - 1
-    core = (ROOT / "fallen_squad" / "scripts" / "vscripts" / "fallen_squad" / "core.nut").read_text(encoding="utf-8")
-    m = re.search(r"FS\.SKIN_HIDDEN\s*<-\s*(\d+)", core)
-    if not m or int(m.group(1)) != hidden:
-        raise Fallo(f"La skin invisible es la {hidden}: pon FS.SKIN_HIDDEN <- {hidden} en core.nut.")
-    table = ['$texturegroup "skinfamilies"', "{"]
-    table += ["\t{ " + " ".join(f'"{x}"' for x in r) + " }" for r in rows]
-    print(f"skins: {len(rows)} ({len(cols)} materiales); la invisible es la {hidden}")
-    return qc[:start] + table + qc[end:]
-
-
-def material_invisible(mat_dir):
+    hidden, skip, depth = [], False, 0
+    for line in qc:
+        if re.match(r"^\$modelname", line, re.I):
+            hidden.append('$modelname "fallen_squad/fs_soldier_oculto.mdl"')
+            continue
+        if re.match(r"^\$renamematerial", line, re.I):
+            continue
+        if re.match(r"^\$texturegroup", line, re.I):
+            skip, depth = True, 0
+        if skip:
+            depth += line.count("{") - line.count("}")
+            if "}" in line and depth <= 0:
+                skip = False
+            continue
+        if re.match(r'^\$cdmaterials "models\\fallen_squad\\"', line, re.I):
+            hidden += [f'$renamematerial "{m}" "fs_invisible"' for m in mats.values()]
+        hidden.append(line)
+    escribir_lineas(DEC / "fs_soldier_oculto.qc", hidden)
     vmt = '"VertexLitGeneric"\n{\n\t"$basetexture" "models\\fallen_squad\\fs_military_lower"\n\t"$no_draw" "1"\n}\n'
     (mat_dir / "fs_invisible.vmt").write_bytes(vmt.encode("utf-8"))
+    print(f"oculto: {len(mats)} materiales -> fs_invisible")
 
 
 def main(argv):
@@ -401,14 +384,10 @@ def main(argv):
         raise Fallo("No encuentro VTFCmd.exe: indícalo con --vtfcmd, con la variable de entorno VTFCMD o ponlo en el PATH.")
     casco_y_chaleco(a.huesos_equipo)
     mat_dir = texturas(a, tool)
-    material_invisible(mat_dir)
-    qc_soldado()
+    qc_oculto(qc_soldado(), mat_dir)
     if not game:
         return
     dst = MOD / "models" / "fallen_squad"
-    game.studiomdl(DEC, "fs_soldier", a.registros, dst)
-    # El modelo oculto aparte de versiones anteriores ya no se usa: que no acabe en el addon.
-    for f in dst.glob("fs_soldier_oculto.*"):
-        f.unlink()
-        print(f"borrado {f.name} (ya no se usa)")
+    for name in ("fs_soldier", "fs_soldier_oculto"):
+        game.studiomdl(DEC, name, a.registros, dst)
     print("compilado: " + ", ".join(sorted(f.name for f in dst.glob("fs_soldier*"))))

@@ -11,9 +11,9 @@ FS.MakeBody <- function(pos, hp, life)
 	// SetModel tambien cambia el tipo de infectado (el antidisturbios, por ejemplo, solo recibe dano por
 	// la espalda) y al comun corriente lo mata cualquier tiro a la cabeza: se le da el tipo
 	// del caido, que no tiene ni lo uno ni lo otro.
-	ent.SetModel(SOLDIER);
+	ent.SetModel(MODEL);
 	NetProps.SetPropInt(ent, "m_Gender", GENDER_FALLEN);
-	MatchLook(ent, SKIN_HIDDEN);
+	MatchLook(ent);
 	// El desvanecido oculta el modelo pero no su sombra.
 	DoEntFire("!self", "DisableShadow", "", 0.0, null, ent);
 	ent.SetMaxHealth(life);
@@ -28,12 +28,10 @@ FS.MakeBody <- function(pos, hp, life)
 
 // El mismo aspecto que el cuerpo visible: sin el tinte oscuro al azar de los comunes ni
 // otras piezas del modelo. Al morir se ve este cuerpo, y luego su cadaver (ver Reveal).
-// skin: SKIN_HIDDEN mientras hace de cuerpo oculto; 0, la cara del cuerpo visible.
-FS.MatchLook <- function(ent, skin)
+FS.MatchLook <- function(ent)
 {
 	NetProps.SetPropInt(ent, "m_clrRender", -1);
 	NetProps.SetPropInt(ent, "m_nBody", 0);
-	NetProps.SetPropInt(ent, "m_nSkin", skin);
 };
 
 // m: datos del soldado (ver NewMember). index -1 = de prueba, fuera de la escuadra.

@@ -11,7 +11,7 @@ Por eso cada soldado son varias entidades: el común hace de cuerpo para el jueg
 
 1. **Infectado común oculto** (`u.ent`).
    - Lleva la IA, la búsqueda de caminos (`CommandABot`), la vida y los impactos. Los bots le disparan y el director lo cuenta.
-   - Modelo `models/fallen_squad/fs_soldier.mdl` (`SOLDIER`, el mismo del cuerpo visible) con la skin `SKIN_HIDDEN` (16), que tiene todos los materiales sin dibujar. El desvanecido por distancia no basta, porque con la cámara a menos de ~25 u el motor lo dibuja igualmente; se mantiene igualmente (`m_fadeMinDist`/`m_fadeMaxDist`).
+   - Modelo `models/fallen_squad/fs_soldier_oculto.mdl` (`MODEL`): el soldado con todos los materiales sin dibujar. El desvanecido por distancia no basta, porque con la cámara a menos de ~25 u el motor lo dibuja igualmente. Tampoco una skin invisible de `fs_soldier.mdl`: los trozos que arranca el cuerpo a cuerpo los crea el cliente y no heredan la skin, así que se verían ([ADR 0001](../adrs/0001-modelo-oculto-separado.md)).
    - Tras `SetModel` se le pone `m_Gender = 14` (`GENDER_FALLEN`, «caído»): ni armadura frontal ni muerte por un tiro en la cabeza.
    - Sin sombra (`DisableShadow`).
 2. **Esqueleto de superviviente invisible** (`u.skel`).
@@ -53,7 +53,7 @@ Corre en cada tick.
   - El soldado visible reproduce `Die_Standing` (cae de espaldas en ~1 s), se congela en el último fotograma (`SetPlaybackRate 0`) y queda como cadáver en `Corpses`. Se quita a los 90 s, o el más antiguo si hay más de 8. El arma cae de las manos.
   - El cuerpo oculto se borra a los 0,1 s, mientras hace su animación de muerte: borrado en ese estado (`m_lifeState` 1), el juego no crea su cadáver.
   - Si muere en alto, `DropSpot` busca el suelo debajo (y, pegado al muro, un poco hacia atrás) y `UpdateCorpses` baja el cadáver hasta ahí con la gravedad del juego (`DROP_GRAVITY`) mientras se desploma. El cadáver del juego no sirve ahí: el de un común que muere trepando puede quedarse colgado en la pose de trepar.
-- **`Reveal`** (muerte por fuego, o sin pasar por `Fall`): el infectado pasa a la skin 0 y sin desvanecido para que el cadáver del juego se vea, con el mismo aspecto que el cuerpo visible. Ya tiene el modelo del soldado: no hace falta `SetModel`, que cambiaría el tipo de infectado.
+- **`Reveal`** (muerte por fuego, o sin pasar por `Fall`): `SetModel(SOLDIER)` en el infectado para que el cadáver del juego se vea, con el mismo aspecto que el cuerpo visible.
 - **Fuego** (`SurviveFire`): un común muere al tocar el fuego, así que se sustituye el infectado por otro con menos vida conservando esqueleto y cuerpo. Si sobrevive tras un `Reveal`, recupera cuerpo y arma.
 - `Cleanup` borra cuerpo, esqueleto y arma.
 
@@ -68,7 +68,7 @@ Son modelos del juego modificados. Se generan desde [fuente_modelos/](../fuente_
 - `addlayer` solo ve secuencias del propio QC, no las de `$includemodel`: las definiciones necesarias se copian de `anim_namvet.qc`.
 - Otras secuencias útiles de `survivor_namvet`: `Idle_Standing_Rifle`, `Idle_Crouching_Rifle`, `Run_Rifle`, `Walk_Rifle`, `CrouchWalk_Rifle`, `Death`, `deathpose_*`, `Die_Standing`, `Ladder_Ascend`, `Ladder_Descend`, `Idle_Falling`, `Heal_Incap_Crouching`, `Melee_Shove_Standing_Rifle` (el culatazo con que revientan puertas, `DOOR_ANIM`; esta sí es secuencia completa).
 
-### `fs_soldier.mdl` (`generar_soldado.py`)
+### `fs_soldier.mdl` y `fs_soldier_oculto.mdl` (`generar_soldado.py`)
 
 - Base: `common_military_male01` de L4D1, con la misma estructura de QC (grupos de cuerpo para desmembrar, `$includemodel` de las animaciones de común, hitboxes y attachments). Por eso sirve a la vez de infectado oculto, de cuerpo visible y de cadáver.
 - **Chaleco:** los triángulos de `cim_riot.smd` (antidisturbios de L4D2) cuyo hueso dominante es Spine, Spine1, Spine2, Spine4 o una clavícula. Van a `fs_gear.smd`, en un grupo `Gear` añadido al final para no cambiar la numeración de los demás.
@@ -76,8 +76,8 @@ Son modelos del juego modificados. Se generan desde [fuente_modelos/](../fuente_
 - **Uniforme:** el camuflaje pasa a escala de grises entre dos tonos (`-Dark`, `-Light`); se respetan la sangre y las manos.
 - **Brazaletes rojos** (`-BandColor`): en la parte alta de cada brazo, entre el 22 % y el 42 % del hombro al codo (`-Band`), pintados sobre la textura según los UV de los triángulos del hueso UpperArm.
 - **Materiales:** `materials/models/fallen_squad/fs_military_upper|lower` (DXT1, `patch` de `common_infected_shared.vmt`). El casco y el chaleco usan el `cim_riot` del juego.
-- **Skins:** las 16 del militar son variantes de cara (solo cambian los materiales de la cabeza); el cuerpo visible usa la 0. `generar_soldado.py` añade al final la del infectado oculto (`SKIN_HIDDEN`, 16), con todos los materiales cambiados por `fs_invisible.vmt` (`$no_draw`), y falla si `FS.SKIN_HIDDEN` de `core.nut` no coincide. Como `$renamematerial` cambia el nombre en el sitio, cada fila de `$texturegroup` usa ya `fs_military_upper|lower` y nombra los 9 materiales de las mallas.
-- El antidisturbios ignora el tinte (`m_clrRender`) y el militar no tiene variantes de cuerpo ni tinte: cualquier cambio de aspecto pasa por recompilar con materiales propios.
+- **`fs_soldier_oculto.mdl`:** el mismo QC con todos los materiales cambiados por `fs_invisible.vmt` (`$no_draw`). Mismos huesos, hitboxes, secuencias y grupos.
+- El antidisturbios ignora el tinte (`m_clrRender`) y el militar no tiene variantes de cuerpo, piel ni tinte: cualquier cambio de aspecto pasa por recompilar con materiales propios.
 
 ## Una sola entidad
 

@@ -42,7 +42,7 @@ Con la pestaña *Decompile* de Crowbar 0.74 y las opciones por defecto, descompi
 
 Todo desde la raíz del proyecto, con el entorno de Python preparado (`py tareas.py entorno`). La carpeta del juego se busca igual que al compilar el addon (`--juego`, `L4D2_DIR` o bibliotecas de Steam). studiomdl deja cada modelo en la carpeta del juego y la orden lo mueve al addon (una copia suelta en el juego tapa la del addon).
 
-**Soldado** (`fs_soldier.mdl`, [generar_soldado.py](generar_soldado.py)): si faltan, exporta antes a `texturas\` las texturas del juego en PNG (`common_military_*_01.png`, desde `extraido\`). Escribe en `decompilado\` los SMD y QC del soldado (`fs_*`), en `texturas\` las texturas recoloreadas (`fs_military_*.png`), y en el addon los `.vtf`/`.vmt`; compila con studiomdl y mueve el modelo a `fallen_squad\models\fallen_squad\` (y borra de ahí el `fs_soldier_oculto.*` de versiones anteriores, que ya no se usa).
+**Soldado** (`fs_soldier.mdl` y `fs_soldier_oculto.mdl`, [generar_soldado.py](generar_soldado.py)): si faltan, exporta antes a `texturas\` las texturas del juego en PNG (`common_military_*_01.png`, desde `extraido\`). Escribe en `decompilado\` los SMD y QC del soldado (`fs_*`), en `texturas\` las texturas recoloreadas (`fs_military_*.png`), y en el addon los `.vtf`/`.vmt`; compila con studiomdl y mueve los modelos a `fallen_squad\models\fallen_squad\`.
 
 ```
 py tareas.py soldado                         # --vtfcmd ruta\VTFCmd.exe si no está en el PATH ni en VTFCMD
@@ -76,4 +76,4 @@ py tareas.py blender --sin-animaciones       # solo el soldado
 
 Blender no combina capas como el motor: cada acción es la animación suelta de su SMD. Los gestos delta (disparar y recargar de pie) guardan solo la diferencia con la pose de debajo y solos deshacen el cuerpo, así que no se importan; las secuencias `FS_*` completas se ven en el juego o en `bin\hlmv.exe` con `fs_skeleton.mdl`. En la posición de reposo el soldado sale tumbado: el SMD de referencia del común está así y lo ponen de pie las animaciones.
 
-Los detalles de cada modelo (huesos, secuencias, skin `$no_draw` del cuerpo oculto) están en [docs/modelo_animaciones.md](../docs/modelo_animaciones.md).
+Los detalles de cada modelo (huesos, secuencias, materiales `$no_draw` del cuerpo oculto) están en [docs/modelo_animaciones.md](../docs/modelo_animaciones.md).

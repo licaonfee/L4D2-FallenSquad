@@ -11,6 +11,7 @@ from juego import ROOT, Fallo, Juego, juego_abierto
 NECESARIOS = (
     "models/fallen_squad/fs_skeleton.mdl",
     "models/fallen_squad/fs_soldier.mdl",
+    "models/fallen_squad/fs_soldier_oculto.mdl",
     "materials/models/fallen_squad/fs_military_upper.vtf",
     "materials/models/fallen_squad/fs_military_lower.vtf",
     "materials/models/fallen_squad/fs_invisible.vmt",
