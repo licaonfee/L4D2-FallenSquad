@@ -61,7 +61,7 @@ FS.Spawn <- function(pos, m)
 		// tacticas
 		state = "flank", stateUntil = now + 8.0, stateHealth = m.health, spot = null, ready = false, leave = null, exit = "final", struck = false, chargeCall = 0.0
 		atRefuge = "atRefuge" in m && m.atRefuge, contactAt = now
-		door = null, doorAt = 0.0, doorGive = 0.0, doorProbe = 0.0, doorMiss = 0, doorFrom = pos, moveTo = pos, stallPos = pos, stallAt = now, stalled = false
+		door = null, doorAt = 0.0, doorGive = 0.0, doorProbe = 0.0, doorMiss = 0, doorStill = 0, doorFrom = pos, moveTo = pos, stallPos = pos, stallAt = now, stalled = false
 		pain = 0.0, painT = now, pinnedAt = 0.0, blockedPos = null, blockedUntil = 0.0, healBan = 0.0
 		checkAt = now + 1.5, checkPos = pos, checkDist = 99999.0, yieldUntil = 0.0, meleeBan = 0.0, relocAt = -99.0
 		// aspecto
